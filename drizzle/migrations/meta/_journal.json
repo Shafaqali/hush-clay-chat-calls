@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1794553744542,
+      "tag": "0000_private_messenger_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1794727854357,
+      "tag": "0001_tighten_function_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794788874136,
+      "tag": "0002_restrict_profile_and_avatar_visibility",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1794883478251,
+      "tag": "0003_voice_video_calls",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795201755438,
+      "tag": "0004_apply_hush_migrations",
+      "breakpoints": true
+    }
+  ]
+}

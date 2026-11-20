@@ -10,33 +10,215 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedUnlockedRouteRouteImport } from './routes/_authenticated/_unlocked/route'
+import { Route as AuthenticatedLockRouteImport } from './routes/_authenticated/lock'
+import { Route as AuthenticatedSetupRouteImport } from './routes/_authenticated/setup'
+import { Route as AuthenticatedUnlockedTabsRouteRouteImport } from './routes/_authenticated/_unlocked/_tabs/route'
+import { Route as AuthenticatedUnlockedNewChatRouteImport } from './routes/_authenticated/_unlocked/new-chat'
+import { Route as AuthenticatedUnlockedRequestsRouteImport } from './routes/_authenticated/_unlocked/requests'
+import { Route as AuthenticatedUnlockedTabsCallsRouteImport } from './routes/_authenticated/_unlocked/_tabs/calls'
+import { Route as AuthenticatedUnlockedTabsChatsRouteImport } from './routes/_authenticated/_unlocked/_tabs/chats'
+import { Route as AuthenticatedUnlockedTabsCommunitiesRouteImport } from './routes/_authenticated/_unlocked/_tabs/communities'
+import { Route as AuthenticatedUnlockedTabsSettingsRouteImport } from './routes/_authenticated/_unlocked/_tabs/settings'
+import { Route as AuthenticatedUnlockedTabsUpdatesRouteImport } from './routes/_authenticated/_unlocked/_tabs/updates'
+import { Route as AuthenticatedUnlockedChatConversationIdRouteImport } from './routes/_authenticated/_unlocked/chat.$conversationId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedUnlockedRouteRoute =
+  AuthenticatedUnlockedRouteRouteImport.update({
+    id: '/_unlocked',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedLockRoute = AuthenticatedLockRouteImport.update({
+  id: '/lock',
+  path: '/lock',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedSetupRoute = AuthenticatedSetupRouteImport.update({
+  id: '/setup',
+  path: '/setup',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedUnlockedTabsRouteRoute =
+  AuthenticatedUnlockedTabsRouteRouteImport.update({
+    id: '/_tabs',
+    getParentRoute: () => AuthenticatedUnlockedRouteRoute,
+  } as any)
+const AuthenticatedUnlockedNewChatRoute =
+  AuthenticatedUnlockedNewChatRouteImport.update({
+    id: '/new-chat',
+    path: '/new-chat',
+    getParentRoute: () => AuthenticatedUnlockedRouteRoute,
+  } as any)
+const AuthenticatedUnlockedRequestsRoute =
+  AuthenticatedUnlockedRequestsRouteImport.update({
+    id: '/requests',
+    path: '/requests',
+    getParentRoute: () => AuthenticatedUnlockedRouteRoute,
+  } as any)
+const AuthenticatedUnlockedTabsCallsRoute =
+  AuthenticatedUnlockedTabsCallsRouteImport.update({
+    id: '/calls',
+    path: '/calls',
+    getParentRoute: () => AuthenticatedUnlockedTabsRouteRoute,
+  } as any)
+const AuthenticatedUnlockedTabsChatsRoute =
+  AuthenticatedUnlockedTabsChatsRouteImport.update({
+    id: '/chats',
+    path: '/chats',
+    getParentRoute: () => AuthenticatedUnlockedTabsRouteRoute,
+  } as any)
+const AuthenticatedUnlockedTabsCommunitiesRoute =
+  AuthenticatedUnlockedTabsCommunitiesRouteImport.update({
+    id: '/communities',
+    path: '/communities',
+    getParentRoute: () => AuthenticatedUnlockedTabsRouteRoute,
+  } as any)
+const AuthenticatedUnlockedTabsSettingsRoute =
+  AuthenticatedUnlockedTabsSettingsRouteImport.update({
+    id: '/settings',
+    path: '/settings',
+    getParentRoute: () => AuthenticatedUnlockedTabsRouteRoute,
+  } as any)
+const AuthenticatedUnlockedTabsUpdatesRoute =
+  AuthenticatedUnlockedTabsUpdatesRouteImport.update({
+    id: '/updates',
+    path: '/updates',
+    getParentRoute: () => AuthenticatedUnlockedTabsRouteRoute,
+  } as any)
+const AuthenticatedUnlockedChatConversationIdRoute =
+  AuthenticatedUnlockedChatConversationIdRouteImport.update({
+    id: '/chat/$conversationId',
+    path: '/chat/$conversationId',
+    getParentRoute: () => AuthenticatedUnlockedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/lock': typeof AuthenticatedLockRoute
+  '/setup': typeof AuthenticatedSetupRoute
+  '/new-chat': typeof AuthenticatedUnlockedNewChatRoute
+  '/requests': typeof AuthenticatedUnlockedRequestsRoute
+  '/calls': typeof AuthenticatedUnlockedTabsCallsRoute
+  '/chats': typeof AuthenticatedUnlockedTabsChatsRoute
+  '/communities': typeof AuthenticatedUnlockedTabsCommunitiesRoute
+  '/settings': typeof AuthenticatedUnlockedTabsSettingsRoute
+  '/updates': typeof AuthenticatedUnlockedTabsUpdatesRoute
+  '/chat/$conversationId': typeof AuthenticatedUnlockedChatConversationIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/lock': typeof AuthenticatedLockRoute
+  '/setup': typeof AuthenticatedSetupRoute
+  '/new-chat': typeof AuthenticatedUnlockedNewChatRoute
+  '/requests': typeof AuthenticatedUnlockedRequestsRoute
+  '/calls': typeof AuthenticatedUnlockedTabsCallsRoute
+  '/chats': typeof AuthenticatedUnlockedTabsChatsRoute
+  '/communities': typeof AuthenticatedUnlockedTabsCommunitiesRoute
+  '/settings': typeof AuthenticatedUnlockedTabsSettingsRoute
+  '/updates': typeof AuthenticatedUnlockedTabsUpdatesRoute
+  '/chat/$conversationId': typeof AuthenticatedUnlockedChatConversationIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/_unlocked': typeof AuthenticatedUnlockedRouteRouteWithChildren
+  '/_authenticated/lock': typeof AuthenticatedLockRoute
+  '/_authenticated/setup': typeof AuthenticatedSetupRoute
+  '/_authenticated/_unlocked/_tabs': typeof AuthenticatedUnlockedTabsRouteRouteWithChildren
+  '/_authenticated/_unlocked/new-chat': typeof AuthenticatedUnlockedNewChatRoute
+  '/_authenticated/_unlocked/requests': typeof AuthenticatedUnlockedRequestsRoute
+  '/_authenticated/_unlocked/_tabs/calls': typeof AuthenticatedUnlockedTabsCallsRoute
+  '/_authenticated/_unlocked/_tabs/chats': typeof AuthenticatedUnlockedTabsChatsRoute
+  '/_authenticated/_unlocked/_tabs/communities': typeof AuthenticatedUnlockedTabsCommunitiesRoute
+  '/_authenticated/_unlocked/_tabs/settings': typeof AuthenticatedUnlockedTabsSettingsRoute
+  '/_authenticated/_unlocked/_tabs/updates': typeof AuthenticatedUnlockedTabsUpdatesRoute
+  '/_authenticated/_unlocked/chat/$conversationId': typeof AuthenticatedUnlockedChatConversationIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/lock'
+    | '/setup'
+    | '/new-chat'
+    | '/requests'
+    | '/calls'
+    | '/chats'
+    | '/communities'
+    | '/settings'
+    | '/updates'
+    | '/chat/$conversationId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/lock'
+    | '/setup'
+    | '/new-chat'
+    | '/requests'
+    | '/calls'
+    | '/chats'
+    | '/communities'
+    | '/settings'
+    | '/updates'
+    | '/chat/$conversationId'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/reset-password'
+    | '/_authenticated/_unlocked'
+    | '/_authenticated/lock'
+    | '/_authenticated/setup'
+    | '/_authenticated/_unlocked/_tabs'
+    | '/_authenticated/_unlocked/new-chat'
+    | '/_authenticated/_unlocked/requests'
+    | '/_authenticated/_unlocked/_tabs/calls'
+    | '/_authenticated/_unlocked/_tabs/chats'
+    | '/_authenticated/_unlocked/_tabs/communities'
+    | '/_authenticated/_unlocked/_tabs/settings'
+    | '/_authenticated/_unlocked/_tabs/updates'
+    | '/_authenticated/_unlocked/chat/$conversationId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +230,181 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/_unlocked': {
+      id: '/_authenticated/_unlocked'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedUnlockedRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/lock': {
+      id: '/_authenticated/lock'
+      path: '/lock'
+      fullPath: '/lock'
+      preLoaderRoute: typeof AuthenticatedLockRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/setup': {
+      id: '/_authenticated/setup'
+      path: '/setup'
+      fullPath: '/setup'
+      preLoaderRoute: typeof AuthenticatedSetupRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/_unlocked/_tabs': {
+      id: '/_authenticated/_unlocked/_tabs'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedUnlockedTabsRouteRouteImport
+      parentRoute: typeof AuthenticatedUnlockedRouteRoute
+    }
+    '/_authenticated/_unlocked/new-chat': {
+      id: '/_authenticated/_unlocked/new-chat'
+      path: '/new-chat'
+      fullPath: '/new-chat'
+      preLoaderRoute: typeof AuthenticatedUnlockedNewChatRouteImport
+      parentRoute: typeof AuthenticatedUnlockedRouteRoute
+    }
+    '/_authenticated/_unlocked/requests': {
+      id: '/_authenticated/_unlocked/requests'
+      path: '/requests'
+      fullPath: '/requests'
+      preLoaderRoute: typeof AuthenticatedUnlockedRequestsRouteImport
+      parentRoute: typeof AuthenticatedUnlockedRouteRoute
+    }
+    '/_authenticated/_unlocked/_tabs/calls': {
+      id: '/_authenticated/_unlocked/_tabs/calls'
+      path: '/calls'
+      fullPath: '/calls'
+      preLoaderRoute: typeof AuthenticatedUnlockedTabsCallsRouteImport
+      parentRoute: typeof AuthenticatedUnlockedTabsRouteRoute
+    }
+    '/_authenticated/_unlocked/_tabs/chats': {
+      id: '/_authenticated/_unlocked/_tabs/chats'
+      path: '/chats'
+      fullPath: '/chats'
+      preLoaderRoute: typeof AuthenticatedUnlockedTabsChatsRouteImport
+      parentRoute: typeof AuthenticatedUnlockedTabsRouteRoute
+    }
+    '/_authenticated/_unlocked/_tabs/communities': {
+      id: '/_authenticated/_unlocked/_tabs/communities'
+      path: '/communities'
+      fullPath: '/communities'
+      preLoaderRoute: typeof AuthenticatedUnlockedTabsCommunitiesRouteImport
+      parentRoute: typeof AuthenticatedUnlockedTabsRouteRoute
+    }
+    '/_authenticated/_unlocked/_tabs/settings': {
+      id: '/_authenticated/_unlocked/_tabs/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof AuthenticatedUnlockedTabsSettingsRouteImport
+      parentRoute: typeof AuthenticatedUnlockedTabsRouteRoute
+    }
+    '/_authenticated/_unlocked/_tabs/updates': {
+      id: '/_authenticated/_unlocked/_tabs/updates'
+      path: '/updates'
+      fullPath: '/updates'
+      preLoaderRoute: typeof AuthenticatedUnlockedTabsUpdatesRouteImport
+      parentRoute: typeof AuthenticatedUnlockedTabsRouteRoute
+    }
+    '/_authenticated/_unlocked/chat/$conversationId': {
+      id: '/_authenticated/_unlocked/chat/$conversationId'
+      path: '/chat/$conversationId'
+      fullPath: '/chat/$conversationId'
+      preLoaderRoute: typeof AuthenticatedUnlockedChatConversationIdRouteImport
+      parentRoute: typeof AuthenticatedUnlockedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedUnlockedTabsRouteRouteChildren {
+  AuthenticatedUnlockedTabsCallsRoute: typeof AuthenticatedUnlockedTabsCallsRoute
+  AuthenticatedUnlockedTabsChatsRoute: typeof AuthenticatedUnlockedTabsChatsRoute
+  AuthenticatedUnlockedTabsCommunitiesRoute: typeof AuthenticatedUnlockedTabsCommunitiesRoute
+  AuthenticatedUnlockedTabsSettingsRoute: typeof AuthenticatedUnlockedTabsSettingsRoute
+  AuthenticatedUnlockedTabsUpdatesRoute: typeof AuthenticatedUnlockedTabsUpdatesRoute
+}
+
+const AuthenticatedUnlockedTabsRouteRouteChildren: AuthenticatedUnlockedTabsRouteRouteChildren =
+  {
+    AuthenticatedUnlockedTabsCallsRoute: AuthenticatedUnlockedTabsCallsRoute,
+    AuthenticatedUnlockedTabsChatsRoute: AuthenticatedUnlockedTabsChatsRoute,
+    AuthenticatedUnlockedTabsCommunitiesRoute:
+      AuthenticatedUnlockedTabsCommunitiesRoute,
+    AuthenticatedUnlockedTabsSettingsRoute:
+      AuthenticatedUnlockedTabsSettingsRoute,
+    AuthenticatedUnlockedTabsUpdatesRoute:
+      AuthenticatedUnlockedTabsUpdatesRoute,
+  }
+
+const AuthenticatedUnlockedTabsRouteRouteWithChildren =
+  AuthenticatedUnlockedTabsRouteRoute._addFileChildren(
+    AuthenticatedUnlockedTabsRouteRouteChildren,
+  )
+
+interface AuthenticatedUnlockedRouteRouteChildren {
+  AuthenticatedUnlockedTabsRouteRoute: typeof AuthenticatedUnlockedTabsRouteRouteWithChildren
+  AuthenticatedUnlockedNewChatRoute: typeof AuthenticatedUnlockedNewChatRoute
+  AuthenticatedUnlockedRequestsRoute: typeof AuthenticatedUnlockedRequestsRoute
+  AuthenticatedUnlockedChatConversationIdRoute: typeof AuthenticatedUnlockedChatConversationIdRoute
+}
+
+const AuthenticatedUnlockedRouteRouteChildren: AuthenticatedUnlockedRouteRouteChildren =
+  {
+    AuthenticatedUnlockedTabsRouteRoute:
+      AuthenticatedUnlockedTabsRouteRouteWithChildren,
+    AuthenticatedUnlockedNewChatRoute: AuthenticatedUnlockedNewChatRoute,
+    AuthenticatedUnlockedRequestsRoute: AuthenticatedUnlockedRequestsRoute,
+    AuthenticatedUnlockedChatConversationIdRoute:
+      AuthenticatedUnlockedChatConversationIdRoute,
+  }
+
+const AuthenticatedUnlockedRouteRouteWithChildren =
+  AuthenticatedUnlockedRouteRoute._addFileChildren(
+    AuthenticatedUnlockedRouteRouteChildren,
+  )
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedUnlockedRouteRoute: typeof AuthenticatedUnlockedRouteRouteWithChildren
+  AuthenticatedLockRoute: typeof AuthenticatedLockRoute
+  AuthenticatedSetupRoute: typeof AuthenticatedSetupRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedUnlockedRouteRoute: AuthenticatedUnlockedRouteRouteWithChildren,
+  AuthenticatedLockRoute: AuthenticatedLockRoute,
+  AuthenticatedSetupRoute: AuthenticatedSetupRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
