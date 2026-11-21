@@ -1,6 +1,6 @@
 import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Bell, MessageCircle, Phone, Settings, Users } from "lucide-react";
+import { Bell, MessageCircle, Phone, Users } from "lucide-react";
 import { chatsQuery, notificationsQuery, requestsQuery } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
@@ -23,7 +23,6 @@ function TabsLayout() {
     { to: "/updates", label: "Updates", Icon: Bell, badge: unreadNotes },
     { to: "/communities", label: "Communities", Icon: Users, badge: incoming },
     { to: "/calls", label: "Calls", Icon: Phone, badge: 0 },
-    { to: "/settings", label: "Settings", Icon: Settings, badge: 0 },
   ] as const;
 
   return (
@@ -31,7 +30,7 @@ function TabsLayout() {
       <main className="flex min-h-0 flex-1 flex-col overflow-hidden">
         <Outlet />
       </main>
-      <nav className="clay grid shrink-0 grid-cols-5 rounded-t-[28px] px-1 pt-1 pb-safe" aria-label="Main">
+      <nav className="clay grid shrink-0 grid-cols-4 rounded-t-[28px] px-2 pt-1 pb-safe" aria-label="Main">
         {tabs.map(({ to, label, Icon, badge }) => (
           <Link key={to} to={to} className="squish group flex flex-col items-center gap-1 pb-2 pt-2 text-[11px] font-semibold text-muted-foreground" activeProps={{ className: "is-active text-primary" }}>
             {({ isActive }) => (

@@ -1,12 +1,13 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, Ban, Bell, BellOff, ChevronDown, Flag, Loader2, MoreVertical, Phone, Search, ShieldCheck, Trash2, Video, X } from "lucide-react";
+import { ArrowLeft, Ban, Bell, BellOff, ChevronDown, Flag, ImagePlus, Loader2, MoreVertical, Phone, RotateCcw, Search, ShieldCheck, Trash2, Video, X } from "lucide-react";
 import { startCall } from "@/lib/call";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { chatQuery, qk, settingsQuery } from "@/lib/api";
 import { dayLabel, friendlyError, lastSeenLabel } from "@/lib/format";
+import { compressWallpaperFile, PRESET_WALLPAPERS, setChatWallpaper, useChatWallpaper } from "@/lib/wallpaper";
 import { setActiveConversation, useIsOnline } from "@/lib/presence";
 import { useConversation, type UIMessage } from "@/hooks/use-conversation";
 import { UserAvatar } from "@/components/hush/UserAvatar";
@@ -54,8 +55,11 @@ function ChatScreen() {
   const [highlight, setHighlight] = useState<string | null>(null);
   const [profileOpen, setProfileOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
+  const [wallpaperOpen, setWallpaperOpen] = useState(false);
   const [confirm, setConfirm] = useState<null | "block" | "clear">(null);
   const [atBottom, setAtBottom] = useState(true);
+  const { chatWallpaper, defaultCustomWallpaper } = useChatWallpaper(conversationId);
+  const wallpaperInput = useRef<HTMLInputElement>(null);
 
   const swipeReply = useCallback((m: UIMessage) => {
     setEditing(null);
@@ -216,8 +220,24 @@ function ChatScreen() {
   };
   const status = typing ? "typing…" : isOnline ? "online" : lastSeenLabel(chat.other_last_seen_at) ?? `@${chat.other_username}`;
   const authorName = (m: UIMessage | null | undefined) => (m ? (m.sender_id === me ? "You" : chat.other_display_name) : "");
-  const wallpaper = `wallpaper-${settings?.wallpaper ?? "pattern"}`;
+  const customImageUrl = chatWallpaper?.kind === "image" ? chatWallpaper.value : !chatWallpaper ? defaultCustomWallpaper : null;
+  const presetKey = chatWallpaper?.kind === "preset" ? chatWallpaper.value : settings?.wallpaper ?? "pattern";
+  const wallpaper = customImageUrl ? "" : `wallpaper-${presetKey}`;
   const textClass = FONT[(settings?.font_size as keyof typeof FONT) ?? "medium"];
+
+  const onPickWallpaper = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    try {
+      const dataUrl = await compressWallpaperFile(file);
+      setChatWallpaper(conversationId, { kind: "image", value: dataUrl });
+      toast.success("Custom wallpaper updated");
+      setWallpaperOpen(false);
+    } catch (err) {
+      toast.error(friendlyError(err));
+    }
+  };
 
   return (
     <div className="app-frame">
@@ -261,6 +281,9 @@ function ChatScreen() {
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-52">
+              <DropdownMenuItem onClick={() => setWallpaperOpen(true)}>
+                <ImagePlus /> Chat wallpaper
+              </DropdownMenuItem>
               <DropdownMenuItem onClick={() => updateMembership({ muted: !chat.muted })}>
                 {chat.muted ? <Bell /> : <BellOff />} {chat.muted ? "Unmute" : "Mute notifications"}
               </DropdownMenuItem>
@@ -299,7 +322,20 @@ function ChatScreen() {
             )}
           </div>
         )}
-        <div ref={scroller} onScroll={onScroll} className={cn("h-full overflow-y-auto py-3", wallpaper)}>
+        <div
+          ref={scroller}
+          onScroll={onScroll}
+          className={cn("h-full overflow-y-auto py-3", wallpaper)}
+          style={
+            customImageUrl
+              ? {
+                  backgroundImage: `linear-gradient(to bottom, oklch(0 0 0 / 12%), oklch(0 0 0 / 18%)), url(${customImageUrl})`,
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                }
+              : undefined
+          }
+        >
           {conv.loadingOlder && <Loader2 className="mx-auto mb-2 h-5 w-5 animate-spin text-muted-foreground" />}
           {!conv.hasMore && !conv.loading && (
             <div className="mx-auto mb-4 max-w-[85%] rounded-xl bg-background/80 px-3 py-2 text-center text-xs text-muted-foreground shadow-soft">
@@ -381,6 +417,56 @@ function ChatScreen() {
       </div>
 
       {/* Composer */}
+      <input ref={wallpaperInput} type="file" accept="image/*" className="hidden" onChange={onPickWallpaper} />
+      <BottomSheet
+        open={wallpaperOpen}
+        onOpenChange={setWallpaperOpen}
+        title="Chat wallpaper"
+        description={`Personal wallpaper for ${chat.other_display_name}`}
+      >
+        <div className="space-y-4">
+          <button
+            type="button"
+            onClick={() => wallpaperInput.current?.click()}
+            className="clay-primary squish flex h-12 w-full items-center justify-center gap-2 rounded-2xl text-sm font-semibold"
+          >
+            <ImagePlus className="h-4 w-4" /> Upload photo from device
+          </button>
+          <div className="grid grid-cols-4 gap-3">
+            {PRESET_WALLPAPERS.map((w) => {
+              const active = !customImageUrl && presetKey === w;
+              return (
+                <button
+                  key={w}
+                  type="button"
+                  onClick={() => {
+                    setChatWallpaper(conversationId, { kind: "preset", value: w });
+                    toast.success("Wallpaper updated");
+                    setWallpaperOpen(false);
+                  }}
+                  className="flex flex-col items-center gap-1.5"
+                >
+                  <span className={cn(`wallpaper-${w}`, "clay-sm h-16 w-full rounded-2xl border border-border ring-offset-2 ring-offset-background", active && "ring-2 ring-primary")} />
+                  <span className="text-[11px] font-medium capitalize text-muted-foreground">{w}</span>
+                </button>
+              );
+            })}
+          </div>
+          {chatWallpaper && (
+            <button
+              type="button"
+              onClick={() => {
+                setChatWallpaper(conversationId, null);
+                toast.success("Reset to default wallpaper");
+                setWallpaperOpen(false);
+              }}
+              className="clay-sm squish flex h-11 w-full items-center justify-center gap-2 rounded-2xl text-sm font-medium text-foreground"
+            >
+              <RotateCcw className="h-4 w-4" /> Reset to default
+            </button>
+          )}
+        </div>
+      </BottomSheet>
       {canSend ? (
         <Composer
           replyTo={replyTo}

@@ -1,10 +1,10 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
-import { Archive, ArchiveRestore, BellOff, Bell, Lock, MessageCirclePlus, Pin, PinOff, Search, Trash2, UserPlus, WifiOff, ChevronLeft } from "lucide-react";
+import { Archive, ArchiveRestore, BellOff, Bell, Lock, Pin, PinOff, Plus, Search, Trash2, WifiOff, ChevronLeft } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { chatsQuery, qk, requestsQuery, type ChatRow } from "@/lib/api";
+import { chatsQuery, notificationsQuery, profileQuery, qk, type ChatRow } from "@/lib/api";
 import { chatTime, friendlyError, messagePreview } from "@/lib/format";
 import { useIsOnline } from "@/lib/presence";
 import { lockApp } from "@/lib/unlock";
@@ -26,13 +26,14 @@ export const Route = createFileRoute("/_authenticated/_unlocked/_tabs/chats")({
 function ChatsTab() {
   const { user } = Route.useRouteContext();
   const { data, isLoading, error, refetch } = useQuery(chatsQuery());
-  const reqs = useQuery(requestsQuery(user.id));
+  const profile = useQuery(profileQuery(user.id));
+  const notes = useQuery(notificationsQuery());
   const online = useOnline();
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState<"all" | "unread">("all");
   const [showArchived, setShowArchived] = useState(false);
   const [actionFor, setActionFor] = useState<ChatRow | null>(null);
-  const incoming = (reqs.data ?? []).filter((r) => r.status === "pending" && r.receiver_id === user.id).length;
+  const unreadNotes = (notes.data ?? []).filter((n) => !n.is_read).length;
 
   const visible = useMemo(() => {
     const rows = (data ?? []).filter((c) => !c.hidden);
@@ -58,12 +59,39 @@ function ChatsTab() {
           </>
         ) : (
           <>
-            <Wordmark className="flex-1 text-foreground" />
-            <Link to="/requests" aria-label="Chat requests" className="clay-sm squish relative flex h-10 w-10 items-center justify-center rounded-full text-foreground">
-              <UserPlus className="h-5 w-5" />
-              {incoming > 0 && (
+            <Link
+              to="/settings"
+              aria-label="Open profile and settings"
+              title="Profile & Settings"
+              className="clay-sm squish flex items-center gap-2.5 rounded-full p-1 pr-3"
+            >
+              <UserAvatar
+                path={profile.data?.avatar_url}
+                name={profile.data?.display_name || user.email || "Me"}
+                seed={user.id}
+                size={34}
+              />
+              <Wordmark className="text-foreground" />
+            </Link>
+            <div className="flex-1" />
+            <Link
+              to="/new-chat"
+              aria-label="New chat"
+              title="New chat"
+              className="clay-primary squish flex h-10 w-10 items-center justify-center rounded-full"
+            >
+              <Plus className="h-5 w-5" strokeWidth={2.5} />
+            </Link>
+            <Link
+              to="/updates"
+              aria-label="Notifications"
+              title="Notifications"
+              className="clay-sm squish relative flex h-10 w-10 items-center justify-center rounded-full text-foreground"
+            >
+              <Bell className="h-5 w-5" />
+              {unreadNotes > 0 && (
                 <span className="clay-primary absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold">
-                  {incoming}
+                  {unreadNotes > 99 ? "99+" : unreadNotes}
                 </span>
               )}
             </Link>
@@ -137,14 +165,6 @@ function ChatsTab() {
           </ul>
         )}
       </div>
-
-      <Link
-        to="/new-chat"
-        aria-label="New chat"
-        className="clay-primary squish absolute bottom-5 right-5 flex h-14 w-14 items-center justify-center rounded-full"
-      >
-        <MessageCirclePlus className="h-6 w-6" />
-      </Link>
 
       <ChatActions chat={actionFor} onClose={() => setActionFor(null)} />
     </div>

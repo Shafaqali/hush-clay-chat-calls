@@ -2,12 +2,13 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useRef, useState, type ReactNode } from "react";
-import { Bell, Calculator, Camera, ChevronRight, Clock, Download, Eye, Image, KeyRound, Loader2, Lock, LogOut, MonitorSmartphone, Moon, Palette, ShieldAlert, ShieldCheck, Sun, Trash2, Type, UserX, Wifi } from "lucide-react";
+import { Bell, Calculator, Camera, ChevronRight, Clock, Download, Eye, Image, ImagePlus, KeyRound, Loader2, Lock, LogOut, MonitorSmartphone, Moon, Palette, RotateCcw, ShieldAlert, ShieldCheck, Sun, Trash2, Type, UserX, Wifi } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { blockedQuery, profileQuery, qk, settingsQuery, uploadAvatar, type PinResult, type Settings } from "@/lib/api";
 import { deleteMyAccount } from "@/lib/auth.functions";
 import { APP_ICONS, applyAppIcon, applyTheme, iconFiles, type AppIconKey, type ThemePref } from "@/lib/theme";
+import { compressWallpaperFile, setDefaultCustomWallpaper, useDefaultCustomWallpaper } from "@/lib/wallpaper";
 import { promptInstall, useCanInstall, useIsInstalled } from "@/lib/install";
 import { lockApp } from "@/lib/unlock";
 import { friendlyError } from "@/lib/format";
@@ -102,6 +103,21 @@ function SettingsTab() {
   const settingsQ = useQuery(settingsQuery(user.id));
   const s = settingsQ.data;
   const [sheet, setSheet] = useState<Sheet>(null);
+  const defaultCustomWallpaper = useDefaultCustomWallpaper();
+  const customWpInput = useRef<HTMLInputElement>(null);
+
+  const onPickDefaultWallpaper = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    try {
+      const dataUrl = await compressWallpaperFile(file);
+      setDefaultCustomWallpaper(dataUrl);
+      toast.success("Custom wallpaper saved");
+    } catch (err) {
+      toast.error(friendlyError(err));
+    }
+  };
 
   const save = async (patch: Partial<Settings>) => {
     if (!s) return;
@@ -170,7 +186,7 @@ function SettingsTab() {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <ScreenHeader title="Settings" />
+      <ScreenHeader title="Settings" back={() => navigate({ to: "/chats" })} />
       <div className="min-h-0 flex-1 overflow-y-auto pb-10">
         <button type="button" onClick={() => setSheet("profile")} className="flex w-full items-center gap-4 px-5 py-4 text-left hover:bg-muted/60">
           <UserAvatar path={p.avatar_url} name={p.display_name} seed={p.id} size={64} />
@@ -250,11 +266,46 @@ function SettingsTab() {
           <div className="px-5 pb-2 pt-3.5 text-sm font-medium">Wallpaper</div>
           <div className="grid grid-cols-4 gap-3 px-5 pb-3">
             {(["pattern", "plain", "dusk", "mint"] as const).map((w) => (
-              <button key={w} type="button" onClick={() => save({ wallpaper: w })} className="flex flex-col items-center gap-1.5">
-                <span className={cn(`wallpaper-${w}`, "h-16 w-full rounded-2xl border border-border ring-offset-2 ring-offset-background", s.wallpaper === w && "ring-2 ring-primary")} />
+              <button
+                key={w}
+                type="button"
+                onClick={() => {
+                  setDefaultCustomWallpaper(null);
+                  save({ wallpaper: w });
+                }}
+                className="flex flex-col items-center gap-1.5"
+              >
+                <span className={cn(`wallpaper-${w}`, "clay-sm h-16 w-full rounded-2xl border border-border ring-offset-2 ring-offset-background", !defaultCustomWallpaper && s.wallpaper === w && "ring-2 ring-primary")} />
                 <span className="text-[11px] capitalize text-muted-foreground">{w}</span>
               </button>
             ))}
+          </div>
+          <input ref={customWpInput} type="file" accept="image/*" className="hidden" onChange={onPickDefaultWallpaper} />
+          <div className="flex items-center gap-2.5 px-5 pb-3.5">
+            <button
+              type="button"
+              onClick={() => customWpInput.current?.click()}
+              className={cn(
+                "squish flex h-10 flex-1 items-center justify-center gap-2 rounded-2xl text-xs font-semibold",
+                defaultCustomWallpaper ? "clay-primary" : "clay-sm text-foreground",
+              )}
+            >
+              <ImagePlus className="h-4 w-4" />
+              {defaultCustomWallpaper ? "Change custom photo" : "Upload personal photo"}
+            </button>
+            {defaultCustomWallpaper && (
+              <button
+                type="button"
+                aria-label="Remove custom wallpaper"
+                onClick={() => {
+                  setDefaultCustomWallpaper(null);
+                  toast.success("Custom wallpaper removed");
+                }}
+                className="clay-sm squish flex h-10 w-10 items-center justify-center rounded-2xl text-foreground"
+              >
+                <RotateCcw className="h-4 w-4" />
+              </button>
+            )}
           </div>
           <div className="flex items-center gap-2 px-5 pb-2 pt-1 text-sm font-medium">
             <Type className="h-4 w-4" /> Font size
