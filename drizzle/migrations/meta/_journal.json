@@ -36,6 +36,13 @@
       "when": 1795201755438,
       "tag": "0004_apply_hush_migrations",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795346924248,
+      "tag": "0005_add_status_updates",
+      "breakpoints": true
     }
   ]
 }

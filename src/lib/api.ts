@@ -121,7 +121,7 @@ export const blockedQuery = (me: string) =>
     },
   });
 
-export function useSignedUrl(bucket: "avatars" | "chat-media", path: string | null | undefined, enabled = true) {
+export function useSignedUrl(bucket: "avatars" | "chat-media" | "statuses", path: string | null | undefined, enabled = true) {
   return useQuery({
     queryKey: ["signed", bucket, path],
     enabled: !!path && enabled,

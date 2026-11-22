@@ -464,6 +464,77 @@ export type Database = {
         }
         Relationships: []
       }
+      status_updates: {
+        Row: {
+          bg_color: string
+          caption: string | null
+          created_at: string
+          expires_at: string
+          id: string
+          media_path: string | null
+          user_id: string
+        }
+        Insert: {
+          bg_color?: string
+          caption?: string | null
+          created_at?: string
+          expires_at?: string
+          id?: string
+          media_path?: string | null
+          user_id: string
+        }
+        Update: {
+          bg_color?: string
+          caption?: string | null
+          created_at?: string
+          expires_at?: string
+          id?: string
+          media_path?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "status_updates_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      status_views: {
+        Row: {
+          status_id: string
+          viewed_at: string
+          viewer_id: string
+        }
+        Insert: {
+          status_id: string
+          viewed_at?: string
+          viewer_id: string
+        }
+        Update: {
+          status_id?: string
+          viewed_at?: string
+          viewer_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "status_views_status_id_fkey"
+            columns: ["status_id"]
+            isOneToOne: false
+            referencedRelation: "status_updates"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "status_views_viewer_id_fkey"
+            columns: ["viewer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_notifications: {
         Row: {
           body: string | null
@@ -686,6 +757,7 @@ export type Database = {
       call_is_live: { Args: { p_call: string }; Returns: boolean }
       can_send_message: { Args: { p_conversation: string }; Returns: boolean }
       can_view_profile: { Args: { p_user: string }; Returns: boolean }
+      can_view_status: { Args: { p_owner: string }; Returns: boolean }
       cancel_contact_request: {
         Args: { p_request: string }
         Returns: undefined

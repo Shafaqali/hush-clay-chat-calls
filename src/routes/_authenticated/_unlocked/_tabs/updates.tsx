@@ -1,22 +1,53 @@
+import { useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { BellRing, CheckCheck, UserCheck, UserPlus } from "lucide-react";
+import { BellRing, CheckCheck, Plus, UserCheck, UserPlus } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { notificationsQuery, qk, type NotificationRow } from "@/lib/api";
 import { chatTime } from "@/lib/format";
+import { statusesQuery, type StatusGroup } from "@/lib/status";
 import { ScreenHeader, EmptyState, IconButton, ListSkeleton } from "@/components/hush/ScreenHeader";
+import { UserAvatar } from "@/components/hush/UserAvatar";
+import { StatusViewer } from "@/components/hush/status/StatusViewer";
+import { AddStatusSheet } from "@/components/hush/status/AddStatusSheet";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/_unlocked/_tabs/updates")({
-  head: () => ({ meta: [{ title: "Updates — Hush" }, { name: "description", content: "Your activity" }, { property: "og:title", content: "Updates — Hush" }, { property: "og:description", content: "Your activity" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Updates — Hush" }, { name: "description", content: "Statuses and activity" }, { property: "og:title", content: "Updates — Hush" }, { property: "og:description", content: "Statuses and activity" }, { name: "robots", content: "noindex" }] }),
   component: Updates,
 });
+
+function StatusRing({ group, onOpen }: { group: StatusGroup; onOpen: () => void }) {
+  const hasUnviewed = group.items.some((s) => !group.viewed.has(s.id));
+  return (
+    <button type="button" onClick={onOpen} className="squish flex w-16 shrink-0 flex-col items-center gap-1.5">
+      <span
+        className={cn(
+          "rounded-full p-[3px]",
+          hasUnviewed ? "bg-gradient-to-tr from-primary to-[oklch(0.72_0.13_265)]" : "bg-muted-foreground/30",
+        )}
+      >
+        <span className="block rounded-full border-2 border-background">
+          <UserAvatar path={group.owner.avatar_url} name={group.owner.display_name} size={56} />
+        </span>
+      </span>
+      <span className="w-full truncate text-center text-[11px] font-medium text-foreground">{group.owner.display_name}</span>
+    </button>
+  );
+}
 
 function Updates() {
   const qc = useQueryClient();
   const navigate = useNavigate();
-  const { data, isLoading } = useQuery(notificationsQuery());
-  const unread = (data ?? []).filter((n) => !n.is_read);
+  const { user } = Route.useRouteContext();
+  const { data: notes, isLoading: notesLoading } = useQuery(notificationsQuery());
+  const { data: groups, isLoading: statusLoading } = useQuery(statusesQuery(user.id));
+  const [adding, setAdding] = useState(false);
+  const [viewing, setViewing] = useState<number | null>(null);
+
+  const unread = (notes ?? []).filter((n) => !n.is_read);
+  const myGroup = (groups ?? []).find((g) => g.owner.id === user.id);
+  const contactGroups = (groups ?? []).filter((g) => g.owner.id !== user.id);
 
   const markAll = async () => {
     if (!unread.length) return;
@@ -37,43 +68,94 @@ function Updates() {
     <div className="flex min-h-0 flex-1 flex-col">
       <ScreenHeader
         title="Updates"
-        subtitle="Requests and activity"
+        subtitle="Statuses and activity"
         right={
-          <IconButton label="Mark all as read" onClick={markAll}>
-            <CheckCheck className="h-5 w-5" />
-          </IconButton>
+          <>
+            <IconButton label="Add status" onClick={() => setAdding(true)}>
+              <Plus className="h-5 w-5" />
+            </IconButton>
+            <IconButton label="Mark all as read" onClick={markAll}>
+              <CheckCheck className="h-5 w-5" />
+            </IconButton>
+          </>
         }
       />
+
       <div className="min-h-0 flex-1 overflow-y-auto">
-        {isLoading ? (
-          <ListSkeleton rows={4} />
-        ) : !data?.length ? (
-          <EmptyState icon={<BellRing className="h-7 w-7" />} title="All quiet" body="Chat requests and accepted connections will show up here." />
-        ) : (
-          <ul>
-            {data.map((n) => {
-              const Icon = n.type === "contact_request" ? UserPlus : UserCheck;
-              return (
-                <li key={n.id}>
-                  <button type="button" onClick={() => open(n)} className={cn("flex w-full items-start gap-3 border-b border-border/50 px-4 py-3.5 text-left hover:bg-muted/60", !n.is_read && "bg-primary-soft/40")}>
-                    <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-baseline gap-2">
-                        <span className="flex-1 truncate font-semibold">{n.title}</span>
-                        <span className="text-xs text-muted-foreground">{chatTime(n.created_at)}</span>
+        {/* Status section */}
+        <section aria-label="Statuses" className="border-b border-border/50 py-4">
+          <div className="flex gap-4 overflow-x-auto px-4">
+            {/* My status */}
+            <button type="button" onClick={() => (myGroup ? setViewing(0) : setAdding(true))} className="squish flex w-16 shrink-0 flex-col items-center gap-1.5">
+              <span className="relative">
+                <span className={cn("block rounded-full p-[3px]", myGroup ? "bg-gradient-to-tr from-primary to-[oklch(0.72_0.13_265)]" : "bg-muted-foreground/20")}>
+                  <span className="block rounded-full border-2 border-background">
+                    <UserAvatar path={myGroup?.owner.avatar_url ?? null} name={myGroup?.owner.display_name ?? "Me"} size={56} />
+                  </span>
+                </span>
+                <span className="clay-primary absolute -bottom-0.5 -right-0.5 flex h-6 w-6 items-center justify-center rounded-full text-primary-foreground ring-2 ring-background">
+                  <Plus className="h-3.5 w-3.5" strokeWidth={3} />
+                </span>
+              </span>
+              <span className="w-full truncate text-center text-[11px] font-medium text-foreground">My status</span>
+            </button>
+
+            {statusLoading
+              ? Array.from({ length: 3 }).map((_, i) => (
+                  <div key={i} className="flex w-16 shrink-0 flex-col items-center gap-1.5">
+                    <div className="h-[62px] w-[62px] animate-pulse rounded-full bg-muted" />
+                    <div className="h-2.5 w-12 animate-pulse rounded bg-muted" />
+                  </div>
+                ))
+              : contactGroups.map((g) => (
+                  <StatusRing key={g.owner.id} group={g} onOpen={() => setViewing((groups ?? []).indexOf(g))} />
+                ))}
+          </div>
+          {!statusLoading && !contactGroups.length && (
+            <p className="px-4 pt-3 text-xs text-muted-foreground">
+              No statuses yet — when your accepted contacts share one, it appears here for 24 hours.
+            </p>
+          )}
+        </section>
+
+        {/* Activity section */}
+        <section aria-label="Activity">
+          <h2 className="px-4 pb-1 pt-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Activity</h2>
+          {notesLoading ? (
+            <ListSkeleton rows={4} />
+          ) : !notes?.length ? (
+            <EmptyState icon={<BellRing className="h-7 w-7" />} title="All quiet" body="Chat requests and accepted connections will show up here." />
+          ) : (
+            <ul>
+              {notes.map((n) => {
+                const Icon = n.type === "contact_request" ? UserPlus : UserCheck;
+                return (
+                  <li key={n.id}>
+                    <button type="button" onClick={() => open(n)} className={cn("flex w-full items-start gap-3 border-b border-border/50 px-4 py-3.5 text-left hover:bg-muted/60", !n.is_read && "bg-primary-soft/40")}>
+                      <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-baseline gap-2">
+                          <span className="flex-1 truncate font-semibold">{n.title}</span>
+                          <span className="text-xs text-muted-foreground">{chatTime(n.created_at)}</span>
+                        </div>
+                        {n.body && <p className="text-sm text-muted-foreground">{n.body}</p>}
                       </div>
-                      {n.body && <p className="text-sm text-muted-foreground">{n.body}</p>}
-                    </div>
-                    {!n.is_read && <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-primary" aria-label="Unread" />}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        )}
+                      {!n.is_read && <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-primary" aria-label="Unread" />}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
       </div>
+
+      <AddStatusSheet open={adding} onOpenChange={setAdding} me={user.id} />
+      {viewing !== null && groups?.length ? (
+        <StatusViewer groups={groups} groupIndex={viewing} me={user.id} onClose={() => setViewing(null)} onGroupChange={setViewing} />
+      ) : null}
     </div>
   );
 }
