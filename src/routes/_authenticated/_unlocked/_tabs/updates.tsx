@@ -1,9 +1,10 @@
+import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { BellRing, CheckCheck, Plus, UserCheck, UserPlus } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { notificationsQuery, qk, type NotificationRow } from "@/lib/api";
+import { notificationsQuery, profileQuery, qk, type NotificationRow } from "@/lib/api";
 import { chatTime } from "@/lib/format";
 import { statusesQuery, type StatusGroup } from "@/lib/status";
 import { ScreenHeader, EmptyState, IconButton, ListSkeleton } from "@/components/hush/ScreenHeader";
@@ -13,18 +14,18 @@ import { AddStatusSheet } from "@/components/hush/status/AddStatusSheet";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/_unlocked/_tabs/updates")({
-  head: () => ({ meta: [{ title: "Updates — Hush" }, { name: "description", content: "Statuses and activity" }, { property: "og:title", content: "Updates — Hush" }, { property: "og:description", content: "Statuses and activity" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Updates — Hush" }, { name: "description", content: "Statuses and activity" }, { property: "og:title", content: "Updates — Hush" }, { property: "og:description", content: "Statuses and activity" }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
   component: Updates,
 });
 
 function StatusRing({ group, onOpen }: { group: StatusGroup; onOpen: () => void }) {
   const hasUnviewed = group.items.some((s) => !group.viewed.has(s.id));
   return (
-    <button type="button" onClick={onOpen} className="squish flex w-16 shrink-0 flex-col items-center gap-1.5">
+    <Button variant="ghost" type="button" onClick={onOpen} className="squish flex h-auto w-16 shrink-0 flex-col items-center gap-1.5 whitespace-normal p-0">
       <span
         className={cn(
           "rounded-full p-[3px]",
-          hasUnviewed ? "bg-gradient-to-tr from-primary to-[oklch(0.72_0.13_265)]" : "bg-muted-foreground/30",
+          hasUnviewed ? "bg-primary" : "bg-muted-foreground/30",
         )}
       >
         <span className="block rounded-full border-2 border-background">
@@ -32,7 +33,7 @@ function StatusRing({ group, onOpen }: { group: StatusGroup; onOpen: () => void 
         </span>
       </span>
       <span className="w-full truncate text-center text-[11px] font-medium text-foreground">{group.owner.display_name}</span>
-    </button>
+    </Button>
   );
 }
 
@@ -42,6 +43,9 @@ function Updates() {
   const { user } = Route.useRouteContext();
   const { data: notes, isLoading: notesLoading } = useQuery(notificationsQuery());
   const { data: groups, isLoading: statusLoading } = useQuery(statusesQuery(user.id));
+  const { data: profile } = useQuery(profileQuery(user.id));
+  const [viewerGroups, setViewerGroups] = useState<StatusGroup[]>([]);
+  const startViewing = (i: number) => { setViewerGroups(groups ?? []); setViewing(i); };
   const [adding, setAdding] = useState(false);
   const [viewing, setViewing] = useState<number | null>(null);
 
@@ -86,11 +90,11 @@ function Updates() {
         <section aria-label="Statuses" className="border-b border-border/50 py-4">
           <div className="flex gap-4 overflow-x-auto px-4">
             {/* My status */}
-            <button type="button" onClick={() => (myGroup ? setViewing(0) : setAdding(true))} className="squish flex w-16 shrink-0 flex-col items-center gap-1.5">
+            <Button variant="ghost" type="button" onClick={() => (myGroup ? startViewing(0) : setAdding(true))} className="squish flex h-auto w-16 shrink-0 flex-col items-center gap-1.5 whitespace-normal p-0">
               <span className="relative">
-                <span className={cn("block rounded-full p-[3px]", myGroup ? "bg-gradient-to-tr from-primary to-[oklch(0.72_0.13_265)]" : "bg-muted-foreground/20")}>
+                <span className={cn("block rounded-full p-[3px]", myGroup ? "bg-primary" : "bg-muted-foreground/20")}>
                   <span className="block rounded-full border-2 border-background">
-                    <UserAvatar path={myGroup?.owner.avatar_url ?? null} name={myGroup?.owner.display_name ?? "Me"} size={56} />
+                    <UserAvatar path={profile?.avatar_url ?? null} name={profile?.display_name ?? "Me"} size={56} />
                   </span>
                 </span>
                 <span className="clay-primary absolute -bottom-0.5 -right-0.5 flex h-6 w-6 items-center justify-center rounded-full text-primary-foreground ring-2 ring-background">
@@ -98,7 +102,7 @@ function Updates() {
                 </span>
               </span>
               <span className="w-full truncate text-center text-[11px] font-medium text-foreground">My status</span>
-            </button>
+            </Button>
 
             {statusLoading
               ? Array.from({ length: 3 }).map((_, i) => (
@@ -108,7 +112,7 @@ function Updates() {
                   </div>
                 ))
               : contactGroups.map((g) => (
-                  <StatusRing key={g.owner.id} group={g} onOpen={() => setViewing((groups ?? []).indexOf(g))} />
+                  <StatusRing key={g.owner.id} group={g} onOpen={() => startViewing((groups ?? []).indexOf(g))} />
                 ))}
           </div>
           {!statusLoading && !contactGroups.length && (
@@ -131,7 +135,7 @@ function Updates() {
                 const Icon = n.type === "contact_request" ? UserPlus : UserCheck;
                 return (
                   <li key={n.id}>
-                    <button type="button" onClick={() => open(n)} className={cn("flex w-full items-start gap-3 border-b border-border/50 px-4 py-3.5 text-left hover:bg-muted/60", !n.is_read && "bg-primary-soft/40")}>
+                    <Button variant="ghost" type="button" onClick={() => open(n)} className={cn("flex w-full items-start gap-3 border-b border-border/50 px-4 py-3.5 text-left hover:bg-muted/60", !n.is_read && "bg-primary-soft/40")}>
                       <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">
                         <Icon className="h-5 w-5" />
                       </span>
@@ -143,7 +147,7 @@ function Updates() {
                         {n.body && <p className="text-sm text-muted-foreground">{n.body}</p>}
                       </div>
                       {!n.is_read && <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-primary" aria-label="Unread" />}
-                    </button>
+                    </Button>
                   </li>
                 );
               })}
@@ -153,8 +157,8 @@ function Updates() {
       </div>
 
       <AddStatusSheet open={adding} onOpenChange={setAdding} me={user.id} />
-      {viewing !== null && groups?.length ? (
-        <StatusViewer groups={groups} groupIndex={viewing} me={user.id} onClose={() => setViewing(null)} onGroupChange={setViewing} />
+      {viewing !== null && viewerGroups.length ? (
+        <StatusViewer groups={viewerGroups} groupIndex={viewing} me={user.id} onClose={() => setViewing(null)} onGroupChange={setViewing} />
       ) : null}
     </div>
   );

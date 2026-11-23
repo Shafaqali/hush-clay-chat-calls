@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Status data and private media use database-enforced accepted-contact access; the status query owns polling so the Updates screen stays current.
+- Freeze status viewer groups when opened to prevent read-marker refreshes from switching the person being viewed.

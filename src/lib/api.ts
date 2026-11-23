@@ -12,7 +12,7 @@ export type NotificationRow = Database["public"]["Tables"]["user_notifications"]
 export type PinStatus = { has_pin: boolean; pin_length: number | null; locked_until: string | null };
 export type PinResult = { ok: boolean; reason?: "wrong" | "locked" | "no_pin" | "invalid"; attempts_left?: number; locked_until?: string | null };
 
-function unwrap<T>(res: { data: T | null; error: { message: string } | null }): T {
+export function unwrap<T>(res: { data: T | null; error: { message: string } | null }): T {
   if (res.error) throw new Error(res.error.message);
   return res.data as T;
 }
@@ -128,7 +128,7 @@ export function useSignedUrl(bucket: "avatars" | "chat-media" | "statuses", path
     staleTime: 50 * 60_000,
     gcTime: 55 * 60_000,
     queryFn: async () => {
-      const { data, error } = await supabase.storage.from(bucket).createSignedUrl(path!, 3600);
+      const { data, error } = await supabase.storage.from(bucket).createSignedUrl(path ?? "", 3600);
       if (error) throw error;
       return data.signedUrl;
     },

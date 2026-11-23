@@ -14,12 +14,12 @@ export type StatusGroup = {
 };
 
 export const STATUS_BACKGROUNDS = [
-  { id: "jade", label: "Jade", className: "bg-[oklch(0.62_0.14_165)]" },
-  { id: "periwinkle", label: "Periwinkle", className: "bg-[oklch(0.62_0.13_265)]" },
-  { id: "peach", label: "Peach", className: "bg-[oklch(0.7_0.13_45)]" },
-  { id: "rose", label: "Rose", className: "bg-[oklch(0.62_0.16_10)]" },
-  { id: "plum", label: "Plum", className: "bg-[oklch(0.5_0.12_320)]" },
-  { id: "slate", label: "Slate", className: "bg-[oklch(0.45_0.04_250)]" },
+  { id: "jade", label: "Jade", className: "bg-status-jade" },
+  { id: "periwinkle", label: "Periwinkle", className: "bg-status-periwinkle" },
+  { id: "peach", label: "Peach", className: "bg-status-peach" },
+  { id: "rose", label: "Rose", className: "bg-status-rose" },
+  { id: "plum", label: "Plum", className: "bg-status-plum" },
+  { id: "slate", label: "Slate", className: "bg-status-slate" },
 ] as const;
 
 export type StatusBg = (typeof STATUS_BACKGROUNDS)[number]["id"];
@@ -70,6 +70,7 @@ export const statusesQuery = (me: string) =>
       return [...mine, ...unviewed.sort(byLatest), ...seen.sort(byLatest)];
     },
     staleTime: 15_000,
+    refetchInterval: 30_000,
   });
 
 /** Viewers of one of my statuses (for the "seen by" list). */
@@ -117,5 +118,6 @@ export async function deleteStatus(status: StatusUpdate): Promise<void> {
 }
 
 export async function markStatusViewed(statusId: string, me: string): Promise<void> {
-  await supabase.from("status_views").upsert({ status_id: statusId, viewer_id: me }, { onConflict: "status_id,viewer_id" });
+  const { error } = await supabase.from("status_views").upsert({ status_id: statusId, viewer_id: me }, { onConflict: "status_id,viewer_id", ignoreDuplicates: true });
+  if (error) throw error;
 }

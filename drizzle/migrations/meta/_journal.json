@@ -43,6 +43,13 @@
       "when": 1795346924248,
       "tag": "0005_add_status_updates",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795451136698,
+      "tag": "0006_harden_status_privacy",
+      "breakpoints": true
     }
   ]
 }

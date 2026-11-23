@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { ImagePlus, Loader2, Send, Type } from "lucide-react";
@@ -49,7 +50,7 @@ export function AddStatusSheet({ open, onOpenChange, me }: { open: boolean; onOp
     }
     setBusy(true);
     try {
-      await postStatus(me, { caption: text, bg, photo: mode === "photo" ? (photo ?? undefined) : undefined });
+      await postStatus(me, { caption: text, bg, ...(mode === "photo" && photo ? { photo } : {}) });
       toast.success("Status posted");
       qc.invalidateQueries({ queryKey: statusKeys.all });
       onOpenChange(false);
@@ -63,16 +64,16 @@ export function AddStatusSheet({ open, onOpenChange, me }: { open: boolean; onOp
 
   return (
     <BottomSheet open={open} onOpenChange={(v) => { onOpenChange(v); if (!v) reset(); }} title="Add status" description="Visible to your accepted contacts for 24 hours.">
-      <input ref={photoInput} type="file" accept="image/*" className="hidden" onChange={(e) => pickPhoto(e.target.files?.[0])} />
+      <input ref={photoInput} type="file" accept="image/*" className="hidden" onChange={(e) => { pickPhoto(e.target.files?.[0]); e.target.value = ""; }} />
 
       {/* Mode toggle */}
       <div className="mb-4 grid grid-cols-2 gap-2">
-        <button type="button" onClick={() => setMode("text")} className={cn("squish flex items-center justify-center gap-2 rounded-2xl py-2.5 text-sm font-semibold", mode === "text" ? "clay-primary text-primary-foreground" : "clay-sm text-muted-foreground")}>
+        <Button variant="ghost" type="button" onClick={() => setMode("text")} className={cn("squish flex items-center justify-center gap-2 rounded-2xl py-2.5 text-sm font-semibold", mode === "text" ? "clay-primary text-primary-foreground" : "clay-sm text-muted-foreground")}>
           <Type className="h-4 w-4" /> Text
-        </button>
-        <button type="button" onClick={() => photoInput.current?.click()} className={cn("squish flex items-center justify-center gap-2 rounded-2xl py-2.5 text-sm font-semibold", mode === "photo" ? "clay-primary text-primary-foreground" : "clay-sm text-muted-foreground")}>
+        </Button>
+        <Button variant="ghost" type="button" onClick={() => photoInput.current?.click()} className={cn("squish flex items-center justify-center gap-2 rounded-2xl py-2.5 text-sm font-semibold", mode === "photo" ? "clay-primary text-primary-foreground" : "clay-sm text-muted-foreground")}>
           <ImagePlus className="h-4 w-4" /> Photo
-        </button>
+        </Button>
       </div>
 
       {mode === "photo" && preview ? (
@@ -81,7 +82,7 @@ export function AddStatusSheet({ open, onOpenChange, me }: { open: boolean; onOp
         </div>
       ) : mode === "text" ? (
         <div className={cn("mb-4 flex min-h-40 items-center justify-center rounded-3xl p-6", statusBgClass(bg))}>
-          <p className="text-center font-display text-xl font-semibold text-white drop-shadow-md">{text || "Your status…"}</p>
+          <p className="text-center font-display text-xl font-semibold text-status-foreground ">{text || "Your status…"}</p>
         </div>
       ) : null}
 
@@ -96,7 +97,7 @@ export function AddStatusSheet({ open, onOpenChange, me }: { open: boolean; onOp
       {mode === "text" && (
         <div className="mb-4 flex items-center justify-center gap-3">
           {STATUS_BACKGROUNDS.map((b) => (
-            <button
+            <Button variant="ghost"
               key={b.id}
               type="button"
               aria-label={b.label}
@@ -107,10 +108,10 @@ export function AddStatusSheet({ open, onOpenChange, me }: { open: boolean; onOp
         </div>
       )}
 
-      <button type="button" onClick={submit} disabled={busy} className="clay-primary squish flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 font-semibold text-primary-foreground disabled:opacity-60">
+      <Button variant="ghost" type="button" onClick={submit} disabled={busy} className="clay-primary squish flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 font-semibold text-primary-foreground disabled:opacity-60">
         {busy ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
         Share status
-      </button>
+      </Button>
     </BottomSheet>
   );
 }
