@@ -135,7 +135,7 @@ function Updates() {
                 const Icon = n.type === "contact_request" ? UserPlus : UserCheck;
                 return (
                   <li key={n.id}>
-                    <Button variant="ghost" type="button" onClick={() => open(n)} className={cn("flex w-full items-start gap-3 border-b border-border/50 px-4 py-3.5 text-left hover:bg-muted/60", !n.is_read && "bg-primary-soft/40")}>
+                    <Button variant="ghost" type="button" onClick={() => open(n)} className={cn("flex h-auto w-full items-start gap-3 rounded-none whitespace-normal border-b border-border/50 px-4 py-3.5 text-left hover:bg-muted/60", !n.is_read && "bg-primary-soft/40")}>
                       <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">
                         <Icon className="h-5 w-5" />
                       </span>
