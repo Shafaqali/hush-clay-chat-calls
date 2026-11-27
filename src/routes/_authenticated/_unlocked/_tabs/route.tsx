@@ -1,6 +1,6 @@
 import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Bell, MessageCircle, Phone, Users } from "lucide-react";
+import { CircleDashed, MessageCircle, Phone, Users } from "lucide-react";
 import { chatsQuery, notificationsQuery, requestsQuery } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
@@ -20,7 +20,7 @@ function TabsLayout() {
 
   const tabs = [
     { to: "/chats", label: "Chats", Icon: MessageCircle, badge: unreadChats },
-    { to: "/updates", label: "Updates", Icon: Bell, badge: unreadNotes },
+    { to: "/updates", label: "Updates", Icon: CircleDashed, badge: unreadNotes },
     { to: "/communities", label: "Communities", Icon: Users, badge: incoming },
     { to: "/calls", label: "Calls", Icon: Phone, badge: 0 },
   ] as const;
@@ -30,12 +30,12 @@ function TabsLayout() {
       <main className="flex min-h-0 flex-1 flex-col overflow-hidden">
         <Outlet />
       </main>
-      <nav className="clay grid shrink-0 grid-cols-4 rounded-t-[28px] px-2 pt-1 pb-safe" aria-label="Main">
+      <nav className="clay mx-4 mb-3 grid shrink-0 grid-cols-4 rounded-[26px] border border-border/50 px-1.5 py-1 pb-safe" aria-label="Main">
         {tabs.map(({ to, label, Icon, badge }) => (
-          <Link key={to} to={to} className="squish group flex flex-col items-center gap-1 pb-2 pt-2 text-[11px] font-semibold text-muted-foreground" activeProps={{ className: "is-active text-primary" }}>
+          <Link key={to} to={to} className="squish group flex min-w-0 flex-col items-center gap-1 py-2 text-[11px] font-medium text-muted-foreground" activeProps={{ className: "is-active text-primary" }}>
             {({ isActive }) => (
               <>
-                <span className={cn("relative flex h-9 w-14 items-center justify-center rounded-2xl transition-all", isActive && "clay-sm bg-primary-soft text-primary")}>
+                <span className={cn("relative flex h-9 w-14 items-center justify-center rounded-full transition-colors", isActive && "bg-primary-soft text-primary")}>
                   <Icon className="h-[22px] w-[22px]" strokeWidth={isActive ? 2.4 : 2} />
                   {badge > 0 && (
                     <span className="clay-primary absolute -right-0.5 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[10px] font-bold ring-2 ring-card">
@@ -44,7 +44,6 @@ function TabsLayout() {
                   )}
                 </span>
                 {label}
-                <span className={cn("h-1 w-5 rounded-full transition-opacity", isActive ? "bg-primary opacity-100" : "opacity-0")} />
               </>
             )}
           </Link>

@@ -134,7 +134,7 @@ export function Composer({
   const canSend = !!text.trim() || !!pending;
 
   return (
-    <div className="shrink-0 border-t border-border/50 bg-background pb-safe">
+    <div className="shrink-0 bg-background pb-safe">
       {(replyTo || editing) && (
         <div className="flex items-center gap-2 px-3 pt-2">
           <div className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border-l-4 border-primary bg-muted px-3 py-1.5">
@@ -192,7 +192,7 @@ export function Composer({
             </button>
           </div>
         ) : (
-          <div className="clay-sm flex min-h-12 flex-1 items-end rounded-[28px] pl-1.5 pr-1.5">
+          <div className="clay-sm flex min-h-12 min-w-0 flex-1 items-end rounded-[28px] border border-border/50 pl-1.5 pr-1.5 focus-within:border-primary/40">
             <button type="button" aria-label="Emoji" onClick={() => setEmoji((v) => !v)} className={cn("flex h-12 w-10 shrink-0 items-center justify-center text-muted-foreground", emoji && "text-primary")}>
               <Smile className="h-5 w-5" />
             </button>
@@ -212,7 +212,7 @@ export function Composer({
               }}
               placeholder={pending ? "Add a caption" : "Message"}
               maxLength={4000}
-              className="max-h-36 flex-1 resize-none bg-transparent py-3 text-[15px] leading-6 outline-none placeholder:text-muted-foreground"
+              className="max-h-36 min-w-0 flex-1 resize-none bg-transparent py-3 text-[15px] leading-6 outline-none placeholder:text-muted-foreground"
               aria-label="Message"
             />
             {!editing && (

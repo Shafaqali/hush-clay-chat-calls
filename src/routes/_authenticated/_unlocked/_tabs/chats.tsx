@@ -17,6 +17,7 @@ import { useLongPress } from "@/hooks/use-long-press";
 import { useOnline } from "@/hooks/use-online";
 import { cn } from "@/lib/utils";
 import clayBubbles from "@/assets/clay-chat-bubbles.png";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/_unlocked/_tabs/chats")({
   head: () => ({ meta: [{ title: "Hush" }, { name: "description", content: "Your chats" }, { property: "og:title", content: "Hush" }, { property: "og:description", content: "Your chats" }, { name: "robots", content: "noindex" }] }),
@@ -49,7 +50,7 @@ function ChatsTab() {
 
   return (
     <div className="relative flex min-h-0 flex-1 flex-col">
-      <header className="flex h-16 shrink-0 items-center gap-2 px-4">
+      <header className="flex h-20 shrink-0 items-center gap-2 px-5">
         {showArchived ? (
           <>
             <IconButton label="Back" onClick={() => setShowArchived(false)}>
@@ -63,13 +64,13 @@ function ChatsTab() {
               to="/settings"
               aria-label="Open profile and settings"
               title="Profile & Settings"
-              className="clay-sm squish flex items-center gap-2.5 rounded-full p-1 pr-3"
+              className="squish flex shrink-0 items-center gap-2.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <UserAvatar
                 path={profile.data?.avatar_url}
                 name={profile.data?.display_name || user.email || "Me"}
                 seed={user.id}
-                size={34}
+                size={38}
               />
               <Wordmark className="text-foreground" />
             </Link>
@@ -108,32 +109,34 @@ function ChatsTab() {
         </div>
       )}
 
-      <div className="px-4 pb-2">
-        <label className="clay-sm flex h-12 items-center gap-2.5 rounded-full px-4 text-muted-foreground">
+      <div className="px-5 pb-4">
+        <div className="mb-4 flex items-center justify-between"><h1 className="font-display text-2xl font-semibold">{showArchived ? "Archived chats" : "Chats"}</h1><span className="text-xs text-muted-foreground">{visible.length} {visible.length === 1 ? "conversation" : "conversations"}</span></div>
+        <label className="flex h-12 items-center gap-2.5 rounded-full border border-border/60 bg-secondary/60 px-4 text-muted-foreground focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/10">
           <Search className="h-4 w-4" />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search chats..." className="flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground" />
+          <input aria-label="Search chats" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search chats..." className="min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground" />
         </label>
         {!showArchived && (
           <div className="mt-3 flex gap-2.5">
             {(["all", "unread"] as const).map((f) => (
-              <button
+              <Button
+                variant={filter === f ? "soft" : "ghost"}
                 key={f}
                 type="button"
                 onClick={() => setFilter(f)}
                 className={cn(
-                  "squish inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold capitalize",
-                  filter === f ? "clay-primary" : "clay-sm text-foreground",
+                  "h-8 gap-1.5 rounded-full px-4 text-xs font-semibold capitalize",
+                  filter === f ? "text-accent-foreground" : "text-muted-foreground",
                 )}
               >
                 {f === "unread" && <span className={cn("h-2 w-2 rounded-full", filter === f ? "bg-primary-foreground" : "bg-primary")} />}
                 {f}
-              </button>
+              </Button>
             ))}
           </div>
         )}
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto pb-24">
+      <div className="min-h-0 flex-1 overflow-y-auto pb-6">
         {!showArchived && archivedCount > 0 && !q && (
           <button type="button" onClick={() => setShowArchived(true)} className="clay-sm squish mx-4 mb-2.5 flex w-[calc(100%-2rem)] items-center gap-4 rounded-2xl px-4 py-3 text-sm font-semibold">
             <Archive className="h-5 w-5 text-primary" /> Archived
@@ -158,7 +161,7 @@ function ChatsTab() {
             </div>
           )
         ) : (
-          <ul className="space-y-3 px-4 pt-1">
+          <ul className="space-y-2.5 px-4 pt-1">
             {visible.map((c) => (
               <ChatItem key={c.conversation_id} chat={c} me={user.id} onActions={() => setActionFor(c)} />
             ))}
@@ -178,7 +181,8 @@ function ChatItem({ chat: c, me, onActions }: { chat: ChatRow; me: string; onAct
   const mine = c.last_message_sender_id === me;
   return (
     <li>
-      <button
+      <Button
+        variant="bubble"
         type="button"
         {...lp}
         onContextMenu={(e) => {
@@ -190,11 +194,11 @@ function ChatItem({ chat: c, me, onActions }: { chat: ChatRow; me: string; onAct
           navigate({ to: "/chat/$conversationId", params: { conversationId: c.conversation_id } });
         }}
         className={cn(
-          "clay squish flex w-full items-center gap-3.5 rounded-[24px] px-3.5 py-3 text-left",
-          c.unread_count > 0 && "bg-bubble-out/70",
+          "flex h-auto w-full justify-start gap-3.5 whitespace-normal rounded-[22px] border border-border/40 px-3.5 py-4 text-left",
+          c.unread_count > 0 && "border-primary/15 bg-primary-soft/50",
         )}
       >
-        <UserAvatar path={c.other_avatar_url} name={c.other_display_name} seed={c.other_id} size={52} online={isOnline} />
+        <UserAvatar path={c.other_avatar_url} name={c.other_display_name} seed={c.other_id} size={48} online={isOnline} />
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline gap-2">
             <span className="flex-1 truncate font-semibold">{c.other_display_name}</span>
@@ -202,7 +206,7 @@ function ChatItem({ chat: c, me, onActions }: { chat: ChatRow; me: string; onAct
               {chatTime(c.last_message_created_at ?? c.last_activity_at)}
             </span>
           </div>
-          <div className="mt-0.5 flex items-center gap-1.5 text-sm text-muted-foreground">
+          <div className="mt-1.5 flex items-center gap-1.5 text-sm font-normal text-muted-foreground">
             {mine && c.last_message_created_at && !c.last_message_deleted && (
               <Ticks state={tickFor(c.last_message_created_at, c.other_delivered_at, c.other_seen_at)} />
             )}
@@ -222,7 +226,7 @@ function ChatItem({ chat: c, me, onActions }: { chat: ChatRow; me: string; onAct
             )}
           </div>
         </div>
-      </button>
+      </Button>
     </li>
   );
 }

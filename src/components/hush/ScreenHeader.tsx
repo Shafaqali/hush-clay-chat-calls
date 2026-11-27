@@ -2,6 +2,7 @@ import { ArrowLeft } from "lucide-react";
 import { useRouter } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 export function ScreenHeader({
   title,
@@ -18,20 +19,22 @@ export function ScreenHeader({
 }) {
   const router = useRouter();
   return (
-    <header className={cn("flex h-16 shrink-0 items-center gap-2 bg-background/90 px-3 backdrop-blur-md", className)}>
+    <header className={cn("flex min-h-20 shrink-0 items-center gap-3 bg-background/90 px-5 py-4 backdrop-blur-md", className)}>
       {back && (
-        <button
+        <Button
+          variant="bubble"
+          size="icon"
           type="button"
           aria-label="Back"
           onClick={() => (typeof back === "function" ? back() : router.history.back())}
-          className="clay-sm squish flex h-10 w-10 items-center justify-center rounded-full text-foreground"
+          className="h-10 w-10 rounded-full"
         >
           <ArrowLeft className="h-5 w-5" />
-        </button>
+        </Button>
       )}
-      <div className={cn("min-w-0 flex-1", !back && "pl-2")}>
-        <h1 className="truncate font-display text-lg font-semibold leading-tight">{title}</h1>
-        {subtitle && <p className="truncate text-xs text-muted-foreground">{subtitle}</p>}
+      <div className="min-w-0 flex-1">
+        <h1 className="truncate font-display text-xl font-semibold leading-tight">{title}</h1>
+        {subtitle && <p className="mt-1 truncate text-xs text-muted-foreground">{subtitle}</p>}
       </div>
       {right && <div className="flex items-center gap-2">{right}</div>}
     </header>
@@ -52,12 +55,14 @@ export function IconButton({
   badge?: number;
 }) {
   return (
-    <button
+    <Button
+      variant="bubble"
+      size="icon"
       type="button"
       aria-label={label}
       title={label}
       onClick={onClick}
-      className={cn("clay-sm squish relative flex h-10 w-10 items-center justify-center rounded-full text-foreground", className)}
+      className={cn("relative h-10 w-10 rounded-full", className)}
     >
       {children}
       {!!badge && (
@@ -65,14 +70,14 @@ export function IconButton({
           {badge > 99 ? "99+" : badge}
         </span>
       )}
-    </button>
+    </Button>
   );
 }
 
 export function EmptyState({ icon, title, body, action }: { icon: ReactNode; title: string; body?: string; action?: ReactNode }) {
   return (
     <div className="flex flex-1 flex-col items-center justify-center px-8 py-16 text-center animate-fade-in">
-      <div className="clay mb-4 flex h-16 w-16 items-center justify-center rounded-[22px] text-primary">{icon}</div>
+      <div className="clay-sm mb-5 flex h-16 w-16 items-center justify-center rounded-full text-primary">{icon}</div>
       <h2 className="font-display text-base font-bold">{title}</h2>
       {body && <p className="mt-1.5 max-w-xs text-sm text-muted-foreground">{body}</p>}
       {action && <div className="mt-5">{action}</div>}

@@ -31,3 +31,4 @@ use the editor.
 
 - Status data and private media use database-enforced accepted-contact access; the status query owns polling so the Updates screen stays current.
 - Freeze status viewer groups when opened to prevent read-marker refreshes from switching the person being viewed.
+- Shared bubble elevation and palette live in CSS tokens and Button variants; keep screen-specific styling semantic so light and dark appearances stay consistent.

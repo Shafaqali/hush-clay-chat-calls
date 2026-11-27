@@ -173,7 +173,7 @@ export const MessageBubble = memo(function MessageBubble({
     <div
       id={`m-${m.id}`}
       {...swipe.handlers}
-      className={cn("relative flex touch-pan-y px-3", mine ? "justify-end" : "justify-start", grouped.length ? "mb-4" : "mb-1")}
+      className={cn("relative flex touch-pan-y px-4", mine ? "justify-end" : "justify-start", grouped.length ? "mb-5" : "mb-2")}
     >
       {swipe.offset > 0 && (
         <span
@@ -195,8 +195,8 @@ export const MessageBubble = memo(function MessageBubble({
         }}
         onDoubleClick={() => !deleted && onActions(m)}
         className={cn(
-          "relative max-w-[82%] select-text rounded-[22px] px-3.5 pb-2 pt-2 shadow-[var(--shadow-clay-sm)] transition-[box-shadow,transform] animate-pop-in",
-          mine ? "rounded-br-md bg-bubble-out text-bubble-out-foreground" : "rounded-bl-md bg-bubble-in text-bubble-in-foreground",
+          "relative min-w-0 max-w-[82%] select-text rounded-[22px] px-4 pb-2.5 pt-3 shadow-[var(--shadow-clay-sm)] transition-[box-shadow,transform] animate-pop-in",
+          mine ? "rounded-br-lg bg-bubble-out text-bubble-out-foreground" : "rounded-bl-lg bg-bubble-in text-bubble-in-foreground",
           highlighted && "ring-2 ring-primary",
         )}
       >

@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
-import { Check, Eye, EyeOff, Loader2, MailCheck, X } from "lucide-react";
+import { ArrowRight, Check, Eye, EyeOff, Loader2, MailCheck, ShieldCheck, X } from "lucide-react";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -48,14 +48,19 @@ function AuthPage() {
 
   return (
     <div className="app-frame overflow-y-auto">
-      <div className="flex min-h-full flex-col px-6 pb-10 pt-12">
-        <div className="flex flex-col items-center text-center animate-slide-up">
-          <LogoMark size={76} />
-          <Wordmark className="mt-4 text-3xl" />
-          <p className="mt-1 text-sm text-muted-foreground">Private conversations, hidden in plain sight.</p>
+      <div className="auth-content flex min-h-full flex-col px-8 pb-8 pt-8">
+        <div className="flex items-center gap-3 animate-slide-up">
+          <LogoMark size={44} />
+          <Wordmark className="text-2xl" />
+          <ShieldCheck className="ml-auto h-5 w-5 text-primary" />
         </div>
 
-        <div className="clay mt-8 flex-1 rounded-[28px] p-6">
+        <div className="mb-7 mt-10 animate-slide-up">
+          <h1 className="font-display text-3xl font-semibold leading-tight">{sentTo ? "You're almost there." : mode === "signup" ? "Your people. Your space." : mode === "forgot" ? "Let's get you back in." : "Good to see you."}</h1>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{mode === "signup" ? "Create your Hush account." : mode === "forgot" ? "Reset your password to reconnect." : "Your conversations, just between you."}</p>
+        </div>
+
+        <div>
           {sentTo ? (
             <div className="py-2 text-center animate-pop-in">
               <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary-soft text-primary">
@@ -81,24 +86,25 @@ function AuthPage() {
         </div>
 
         {!sentTo && (
-          <p className="mt-8 text-center text-sm text-muted-foreground">
+          <p className="mt-7 text-center text-sm text-muted-foreground">
             {mode === "signup" ? (
               <>
                 Already have an account?{" "}
-                <button type="button" className="font-semibold text-primary" onClick={() => setMode("signin")}>
+                <Button variant="link" type="button" className="h-auto p-0" onClick={() => setMode("signin")}>
                   Sign in
-                </button>
+                </Button>
               </>
             ) : (
               <>
                 New to Hush?{" "}
-                <button type="button" className="font-semibold text-primary" onClick={() => setMode("signup")}>
+                <Button variant="link" type="button" className="h-auto p-0" onClick={() => setMode("signup")}>
                   Create an account
-                </button>
+                </Button>
               </>
             )}
           </p>
         )}
+        <div className="mt-auto flex items-center justify-center gap-2 pt-8 text-xs text-muted-foreground"><ShieldCheck className="h-3.5 w-3.5 text-primary" /> Private conversations. Peace of mind.</div>
       </div>
     </div>
   );
@@ -109,14 +115,16 @@ function PasswordInput({ id, value, onChange, autoComplete }: { id: string; valu
   return (
     <div className="relative">
       <Input id={id} type={show ? "text" : "password"} autoComplete={autoComplete} value={value} onChange={(e) => onChange(e.target.value)} className="h-12 pr-11" required />
-      <button
+      <Button
+        variant="ghost"
+        size="icon"
         type="button"
         aria-label={show ? "Hide password" : "Show password"}
         onClick={() => setShow((s) => !s)}
-        className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-muted-foreground"
+        className="absolute right-1 top-1 h-10 w-10 text-muted-foreground"
       >
         {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-      </button>
+      </Button>
     </div>
   );
 }
@@ -156,7 +164,7 @@ function SignInForm({ onForgot }: { onForgot: () => void }) {
   };
 
   return (
-    <form onSubmit={submit} className="space-y-4 animate-slide-up">
+    <form onSubmit={submit} className="space-y-5 animate-slide-up">
       <div className="space-y-1.5">
         <Label htmlFor="identifier">Email or username</Label>
         <Input id="identifier" autoComplete="username" autoCapitalize="none" className="h-12" value={identifier} onChange={(e) => setIdentifier(e.target.value)} placeholder="you@example.com or @username" required />
@@ -164,15 +172,15 @@ function SignInForm({ onForgot }: { onForgot: () => void }) {
       <div className="space-y-1.5">
         <div className="flex items-center justify-between">
           <Label htmlFor="password">Password</Label>
-          <button type="button" onClick={onForgot} className="text-xs font-semibold text-primary">
+          <Button variant="link" type="button" onClick={onForgot} className="h-auto p-0 text-xs">
             Forgot password?
-          </button>
+          </Button>
         </div>
         <PasswordInput id="password" value={password} onChange={setPassword} autoComplete="current-password" />
       </div>
       {err && <p role="alert" className="text-sm text-destructive">{err}</p>}
       <Button type="submit" size="xl" className="w-full" disabled={busy}>
-        {busy && <Loader2 className="animate-spin" />} Sign in
+        {busy ? <Loader2 className="animate-spin" /> : null} Sign in {!busy && <ArrowRight className="ml-1" />}
       </Button>
     </form>
   );

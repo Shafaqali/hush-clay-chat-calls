@@ -6,7 +6,7 @@
 
 /*
  * Hush design system — claymorphism.
- * Soft, squishy 3D surfaces on a lavender-white base, navy ink, one green accent.
+ * Bubble-soft surfaces on a pearl base, charcoal ink and fresh emerald accents.
  * The calculator/clock disguise keeps its own plain tokens (calc-*).
  */
 
@@ -121,51 +121,51 @@
 }
 
 :root {
-  --radius: 1.125rem;
-  /* Claymorphism: airy porcelain-periwinkle base, deep indigo-slate ink, vibrant jade-teal accent */
-  --background: oklch(0.958 0.018 265);
-  --foreground: oklch(0.23 0.055 268);
-  --card: oklch(0.992 0.006 265);
-  --card-foreground: oklch(0.23 0.055 268);
-  --popover: oklch(0.994 0.006 265);
-  --popover-foreground: oklch(0.23 0.055 268);
-  --primary: oklch(0.59 0.165 162);
+  --radius: 1rem;
+  /* Pearl, charcoal and emerald: gentle bubble depth without heavy inset edges. */
+  --background: oklch(0.975 0.004 240);
+  --foreground: oklch(0.25 0.014 250);
+  --card: oklch(0.998 0.001 240);
+  --card-foreground: oklch(0.25 0.014 250);
+  --popover: oklch(0.998 0.001 240);
+  --popover-foreground: oklch(0.25 0.014 250);
+  --primary: oklch(0.53 0.125 169);
   --primary-foreground: oklch(0.99 0.008 162);
-  --primary-glow: oklch(0.74 0.155 165);
-  --primary-soft: oklch(0.93 0.055 166);
-  --secondary: oklch(0.932 0.022 265);
-  --secondary-foreground: oklch(0.26 0.055 268);
-  --muted: oklch(0.932 0.022 265);
-  --muted-foreground: oklch(0.5 0.04 268);
-  --accent: oklch(0.93 0.055 166);
+  --primary-glow: oklch(0.61 0.14 169);
+  --primary-soft: oklch(0.939 0.038 168);
+  --secondary: oklch(0.948 0.006 240);
+  --secondary-foreground: oklch(0.3 0.014 250);
+  --muted: oklch(0.948 0.006 240);
+  --muted-foreground: oklch(0.5 0.014 250);
+  --accent: oklch(0.939 0.038 168);
   --accent-foreground: oklch(0.34 0.11 164);
   --destructive: oklch(0.59 0.21 22);
   --destructive-foreground: oklch(0.99 0 0);
   --success: oklch(0.62 0.165 160);
-  --border: oklch(0.895 0.022 265);
-  --input: oklch(0.895 0.022 265);
-  --ring: oklch(0.59 0.165 162);
+  --border: oklch(0.906 0.009 240);
+  --input: oklch(0.906 0.009 240);
+  --ring: oklch(0.53 0.125 169);
 
-  --surface: oklch(0.992 0.006 265);
-  --surface-raised: oklch(0.948 0.018 265);
-  --bubble-out: oklch(0.915 0.07 166);
-  --bubble-out-foreground: oklch(0.21 0.055 268);
-  --bubble-in: oklch(0.996 0.004 265);
-  --bubble-in-foreground: oklch(0.23 0.055 268);
-  --chat-bg: oklch(0.952 0.02 265);
-  --chat-pattern: oklch(0.56 0.09 265 / 8%);
-  --tick-read: oklch(0.56 0.165 162);
+  --surface: oklch(0.998 0.001 240);
+  --surface-raised: oklch(0.96 0.006 240);
+  --bubble-out: oklch(0.916 0.046 169);
+  --bubble-out-foreground: oklch(0.25 0.026 169);
+  --bubble-in: oklch(0.998 0.001 240);
+  --bubble-in-foreground: oklch(0.25 0.014 250);
+  --chat-bg: oklch(0.955 0.008 165);
+  --chat-pattern: oklch(0.5 0.025 165 / 4%);
+  --tick-read: oklch(0.48 0.12 169);
   --online: oklch(0.64 0.18 156);
 
-  /* Clay depth: soft periwinkle-tinted drop below-right, crisp white highlight top-left, puffy inner edges */
-  --clay-drop: oklch(0.46 0.08 265 / 22%);
+  /* Bubble elevation: restrained lift and a fine light edge. */
+  --clay-drop: oklch(0.3 0.015 250 / 9%);
   --clay-light: oklch(1 0 0 / 95%);
-  --clay-shade: oklch(0.48 0.08 265 / 12%);
+  --clay-shade: oklch(0.4 0.015 250 / 3%);
   --clay-shine: oklch(1 0 0 / 86%);
-  --shadow-clay: 10px 12px 24px -10px var(--clay-drop), -6px -6px 16px -8px var(--clay-light), inset -4px -5px 10px var(--clay-shade), inset 4px 5px 10px var(--clay-shine);
-  --shadow-clay-sm: 5px 7px 14px -6px var(--clay-drop), -4px -4px 10px -6px var(--clay-light), inset -2px -3px 6px var(--clay-shade), inset 2px 3px 6px var(--clay-shine);
-  --shadow-clay-pressed: inset 4px 5px 10px var(--clay-shade), inset -4px -4px 10px var(--clay-shine);
-  --shadow-clay-primary: 0 12px 24px -10px color-mix(in oklab, var(--primary) 68%, transparent), inset -4px -6px 12px oklch(0.28 0.12 162 / 30%), inset 4px 5px 10px oklch(1 0 0 / 42%);
+  --shadow-clay: 0 5px 18px -5px var(--clay-drop), 0 1px 3px var(--clay-shade), inset 0 1px 0 var(--clay-shine);
+  --shadow-clay-sm: 0 3px 10px -3px var(--clay-drop), inset 0 1px 0 var(--clay-shine);
+  --shadow-clay-pressed: inset 0 2px 5px var(--clay-shade);
+  --shadow-clay-primary: 0 5px 12px -5px color-mix(in oklab, var(--primary) 36%, transparent), inset 0 1px 0 oklch(1 0 0 / 20%);
 
   --calc-bg: oklch(0.975 0.004 95);
   --call-bg: oklch(0.2 0.04 250);
@@ -201,20 +201,20 @@
 }
 
 .dark {
-  --background: oklch(0.185 0.038 268);
-  --foreground: oklch(0.96 0.012 265);
-  --card: oklch(0.23 0.042 268);
-  --card-foreground: oklch(0.96 0.012 265);
-  --popover: oklch(0.245 0.042 268);
-  --popover-foreground: oklch(0.96 0.012 265);
+  --background: oklch(0.185 0.008 250);
+  --foreground: oklch(0.95 0.004 240);
+  --card: oklch(0.235 0.009 250);
+  --card-foreground: oklch(0.95 0.004 240);
+  --popover: oklch(0.25 0.009 250);
+  --popover-foreground: oklch(0.95 0.004 240);
   --primary: oklch(0.72 0.165 162);
   --primary-foreground: oklch(0.18 0.05 164);
   --primary-glow: oklch(0.81 0.145 166);
   --primary-soft: oklch(0.31 0.075 165);
-  --secondary: oklch(0.27 0.044 268);
-  --secondary-foreground: oklch(0.95 0.012 265);
-  --muted: oklch(0.27 0.044 268);
-  --muted-foreground: oklch(0.73 0.035 268);
+  --secondary: oklch(0.28 0.009 250);
+  --secondary-foreground: oklch(0.95 0.004 240);
+  --muted: oklch(0.28 0.009 250);
+  --muted-foreground: oklch(0.73 0.012 240);
   --accent: oklch(0.31 0.075 165);
   --accent-foreground: oklch(0.88 0.1 165);
   --destructive: oklch(0.68 0.19 22);
@@ -224,22 +224,22 @@
   --input: oklch(1 0 0 / 13%);
   --ring: oklch(0.72 0.165 162);
 
-  --surface: oklch(0.23 0.042 268);
-  --surface-raised: oklch(0.26 0.044 268);
+  --surface: oklch(0.235 0.009 250);
+  --surface-raised: oklch(0.28 0.009 250);
   --bubble-out: oklch(0.39 0.095 164);
   --bubble-out-foreground: oklch(0.97 0.012 164);
-  --bubble-in: oklch(0.265 0.044 268);
-  --bubble-in-foreground: oklch(0.96 0.012 265);
-  --chat-bg: oklch(0.175 0.035 268);
-  --chat-pattern: oklch(0.75 0.08 268 / 6%);
+  --bubble-in: oklch(0.28 0.009 250);
+  --bubble-in-foreground: oklch(0.95 0.004 240);
+  --chat-bg: oklch(0.17 0.009 250);
+  --chat-pattern: oklch(0.75 0.012 250 / 4%);
   --tick-read: oklch(0.78 0.15 164);
   --online: oklch(0.74 0.17 156);
 
-  --clay-drop: oklch(0.05 0.02 268 / 62%);
-  --clay-light: oklch(0.62 0.05 268 / 11%);
-  --clay-shade: oklch(0.05 0.02 268 / 34%);
+  --clay-drop: oklch(0.05 0.005 250 / 35%);
+  --clay-light: oklch(0.62 0.008 250 / 9%);
+  --clay-shade: oklch(0.05 0.005 250 / 18%);
   --clay-shine: oklch(1 0 0 / 8%);
-  --shadow-clay-primary: 0 12px 24px -10px color-mix(in oklab, var(--primary) 48%, transparent), inset -4px -6px 12px oklch(0.18 0.08 162 / 35%), inset 4px 5px 10px oklch(1 0 0 / 30%);
+  --shadow-clay-primary: 0 5px 12px -5px color-mix(in oklab, var(--primary) 20%, transparent), inset 0 1px 0 oklch(1 0 0 / 16%);
 
   --calc-bg: oklch(0.14 0.01 255);
   --call-bg: oklch(0.16 0.03 250);
@@ -301,15 +301,16 @@
   }
   @media (min-width: 520px) {
     .app-frame {
-      box-shadow: 0 0 0 1px var(--color-border), 0 30px 80px -40px oklch(0 0 0 / 35%);
+      box-shadow: 0 0 0 1px var(--color-border), 0 24px 80px -30px var(--clay-drop);
     }
   }
 
   .wallpaper-pattern {
     background-color: var(--chat-bg);
     background-image:
-      radial-gradient(ellipse 90% 55% at -10% 38%, var(--chat-pattern) 0 60%, transparent 61%),
-      radial-gradient(ellipse 80% 50% at 115% 92%, var(--chat-pattern) 0 60%, transparent 61%);
+      linear-gradient(var(--chat-pattern) 1px, transparent 1px),
+      linear-gradient(90deg, var(--chat-pattern) 1px, transparent 1px);
+    background-size: 32px 32px;
     background-attachment: local;
   }
   .wallpaper-plain {
@@ -350,7 +351,8 @@
   box-shadow: var(--shadow-clay-pressed);
 }
 @utility clay-primary {
-  background-image: linear-gradient(150deg, var(--primary-glow), var(--primary) 70%);
+  background-color: var(--primary);
+  background-image: linear-gradient(170deg, color-mix(in oklab, var(--primary) 92%, var(--primary-glow)), var(--primary));
   color: var(--color-primary-foreground);
   box-shadow: var(--shadow-clay-primary);
 }
@@ -360,4 +362,13 @@
   &:active {
     transform: scale(0.94);
   }
+}
+
+@media (max-height: 680px) {
+  .auth-content { padding-top: 24px; padding-bottom: 24px; }
+  .auth-content > div:nth-child(2) { margin-top: 28px; margin-bottom: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
