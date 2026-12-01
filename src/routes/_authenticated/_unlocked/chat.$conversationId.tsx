@@ -25,7 +25,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/_unlocked/chat/$conversationId")({
-  head: () => ({ meta: [{ title: "Chat — Hush" }, { name: "description", content: "Private chat" }, { property: "og:title", content: "Chat — Hush" }, { property: "og:description", content: "Private chat" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Chat — Hush" }, { name: "description", content: "Private chat" }, { property: "og:title", content: "Chat — Hush" }, { property: "og:description", content: "Private chat" }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
   component: ChatScreen,
 });
 

@@ -21,6 +21,8 @@ export const Route = createFileRoute("/_authenticated/setup")({
       { name: "description", content: "Choose your disguise and secret PIN." },
       { property: "og:title", content: "Set up Hush" },
       { property: "og:description", content: "Choose your disguise and secret PIN." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],
   }),

@@ -11,7 +11,7 @@ import { RequestButton, type Relation } from "@/components/hush/RequestButton";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/_unlocked/new-chat")({
-  head: () => ({ meta: [{ title: "New chat — Hush" }, { name: "description", content: "Find people by username" }, { property: "og:title", content: "New chat — Hush" }, { property: "og:description", content: "Find people by username" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "New chat — Hush" }, { name: "description", content: "Find people by username" }, { property: "og:title", content: "New chat — Hush" }, { property: "og:description", content: "Find people by username" }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
   component: NewChat,
 });
 

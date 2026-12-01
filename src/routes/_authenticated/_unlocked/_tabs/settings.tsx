@@ -25,7 +25,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/_unlocked/_tabs/settings")({
-  head: () => ({ meta: [{ title: "Settings — Hush" }, { name: "description", content: "Account, privacy and appearance" }, { property: "og:title", content: "Settings — Hush" }, { property: "og:description", content: "Account, privacy and appearance" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Settings — Hush" }, { name: "description", content: "Account, privacy and appearance" }, { property: "og:title", content: "Settings — Hush" }, { property: "og:description", content: "Account, privacy and appearance" }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
   component: SettingsTab,
 });
 

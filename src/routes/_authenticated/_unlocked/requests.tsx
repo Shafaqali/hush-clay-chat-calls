@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/_unlocked/requests")({
-  head: () => ({ meta: [{ title: "Chat requests — Hush" }, { name: "description", content: "Received, sent and accepted chat requests" }, { property: "og:title", content: "Chat requests — Hush" }, { property: "og:description", content: "Received, sent and accepted chat requests" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Chat requests — Hush" }, { name: "description", content: "Received, sent and accepted chat requests" }, { property: "og:title", content: "Chat requests — Hush" }, { property: "og:description", content: "Received, sent and accepted chat requests" }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
   component: Requests,
 });
 

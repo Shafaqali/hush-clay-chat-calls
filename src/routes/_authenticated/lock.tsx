@@ -16,6 +16,8 @@ export const Route = createFileRoute("/_authenticated/lock")({
       { name: "description", content: "Calculator" },
       { property: "og:title", content: "Calculator" },
       { property: "og:description", content: "Calculator" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],
   }),

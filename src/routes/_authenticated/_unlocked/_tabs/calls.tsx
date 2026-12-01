@@ -11,7 +11,7 @@ import { UserAvatar } from "@/components/hush/UserAvatar";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/_unlocked/_tabs/calls")({
-  head: () => ({ meta: [{ title: "Calls — Hush" }, { name: "description", content: "Voice and video calls" }, { property: "og:title", content: "Calls — Hush" }, { property: "og:description", content: "Voice and video calls" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Calls — Hush" }, { name: "description", content: "Voice and video calls" }, { property: "og:title", content: "Calls — Hush" }, { property: "og:description", content: "Voice and video calls" }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
   component: Calls,
 });
 

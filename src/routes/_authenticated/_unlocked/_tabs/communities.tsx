@@ -6,7 +6,7 @@ import { ScreenHeader, EmptyState } from "@/components/hush/ScreenHeader";
 import { ConnectedList } from "@/components/hush/ConnectedList";
 
 export const Route = createFileRoute("/_authenticated/_unlocked/_tabs/communities")({
-  head: () => ({ meta: [{ title: "Communities — Hush" }, { name: "description", content: "Your connections" }, { property: "og:title", content: "Communities — Hush" }, { property: "og:description", content: "Your connections" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Communities — Hush" }, { name: "description", content: "Your connections" }, { property: "og:title", content: "Communities — Hush" }, { property: "og:description", content: "Your connections" }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
   component: Communities,
 });
 

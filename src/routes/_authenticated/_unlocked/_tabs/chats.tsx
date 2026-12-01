@@ -20,7 +20,7 @@ import clayBubbles from "@/assets/clay-chat-bubbles.png";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/_unlocked/_tabs/chats")({
-  head: () => ({ meta: [{ title: "Hush" }, { name: "description", content: "Your chats" }, { property: "og:title", content: "Hush" }, { property: "og:description", content: "Your chats" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Chats — Hush" }, { name: "description", content: "Your private Hush conversations." }, { property: "og:title", content: "Chats — Hush" }, { property: "og:description", content: "Your private Hush conversations." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
   component: ChatsTab,
 });
 
